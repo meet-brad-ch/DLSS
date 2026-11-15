@@ -58,10 +58,11 @@ public class DLSS : GameModule
                         options.LinkEnv.InputFiles.Add(Path.Combine(libPath, "x86_64/nvsdk_ngx_d_dbg.lib"));
                     else
                         options.LinkEnv.InputFiles.Add(Path.Combine(libPath, "x86_64/nvsdk_ngx_d.lib"));
-                    if (options.Configuration == TargetConfiguration.Release)
-                        options.DependencyFiles.Add(Path.Combine(libPath, "rel\\nvngx_dlss.dll"));
-                    else
-                        options.DependencyFiles.Add(Path.Combine(libPath, "dev\\nvngx_dlss.dll"));
+                    // Local change (2026-11-15): the release library in every configuration. NVIDIA's development
+                    // library (dev) draws on-screen notices ("development SDK ... contact NVIDIA") and a debug overlay and
+                    // must not go out with a game; the release library (rel) is the distributable one without them
+                    // (DLSS Programming Guide, 3.18 and 4.2). The game is flown from its Development build.
+                    options.DependencyFiles.Add(Path.Combine(libPath, "rel\\nvngx_dlss.dll"));
                     break;
                 }
                 default:
